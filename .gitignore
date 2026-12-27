@@ -19,6 +19,7 @@ dist
 # misc
 .DS_Store
 *.pem
+/.amp/portals/*
 
 # debug
 npm-debug.log*
