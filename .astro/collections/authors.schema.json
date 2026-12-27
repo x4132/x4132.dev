@@ -1,64 +1,60 @@
 {
-  "$ref": "#/definitions/authors",
-  "definitions": {
-    "authors": {
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string"
-        },
-        "pronouns": {
-          "type": "string"
-        },
-        "avatar": {
-          "anyOf": [
-            {
-              "type": "string",
-              "format": "uri"
-            },
-            {
-              "type": "string",
-              "pattern": "^\\/"
-            }
-          ]
-        },
-        "bio": {
-          "type": "string"
-        },
-        "mail": {
-          "type": "string",
-          "format": "email"
-        },
-        "website": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "pronouns": {
+      "type": "string"
+    },
+    "avatar": {
+      "anyOf": [
+        {
           "type": "string",
           "format": "uri"
         },
-        "twitter": {
+        {
           "type": "string",
-          "format": "uri"
-        },
-        "github": {
-          "type": "string",
-          "format": "uri"
-        },
-        "linkedin": {
-          "type": "string",
-          "format": "uri"
-        },
-        "discord": {
-          "type": "string",
-          "format": "uri"
-        },
-        "$schema": {
-          "type": "string"
+          "format": "starts_with",
+          "pattern": "^\\/.*"
         }
-      },
-      "required": [
-        "name",
-        "avatar"
-      ],
-      "additionalProperties": false
+      ]
+    },
+    "bio": {
+      "type": "string"
+    },
+    "mail": {
+      "type": "string",
+      "format": "email",
+      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+    },
+    "website": {
+      "type": "string",
+      "format": "uri"
+    },
+    "twitter": {
+      "type": "string",
+      "format": "uri"
+    },
+    "github": {
+      "type": "string",
+      "format": "uri"
+    },
+    "linkedin": {
+      "type": "string",
+      "format": "uri"
+    },
+    "discord": {
+      "type": "string",
+      "format": "uri"
+    },
+    "$schema": {
+      "type": "string"
     }
   },
-  "$schema": "http://json-schema.org/draft-07/schema#"
+  "required": [
+    "name",
+    "avatar"
+  ]
 }

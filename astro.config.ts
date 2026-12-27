@@ -6,7 +6,7 @@ import sitemap from "@astrojs/sitemap";
 import icon from "astro-icon";
 import { defineConfig } from "astro/config";
 
-import { rehypeHeadingIds } from "@astrojs/markdown-remark";
+import { rehypeHeadingIds, unified } from "@astrojs/markdown-remark";
 import rehypeExternalLinks from "rehype-external-links";
 import rehypeKatex from "rehype-katex";
 import rehypePrettyCode from "rehype-pretty-code";
@@ -75,23 +75,25 @@ export default defineConfig({
 
   markdown: {
     syntaxHighlight: false,
-    rehypePlugins: [
-      [
-        rehypeExternalLinks,
-        {
-          target: "_blank",
-          rel: ["nofollow", "noreferrer", "noopener"],
-        },
+    processor: unified({
+      rehypePlugins: [
+        [
+          rehypeExternalLinks,
+          {
+            target: "_blank",
+            rel: ["nofollow", "noreferrer", "noopener"],
+          },
+        ],
+        rehypeHeadingIds,
+        rehypeKatex,
+        [
+          rehypePrettyCode,
+          {
+            theme: "github-dark",
+          },
+        ],
       ],
-      rehypeHeadingIds,
-      rehypeKatex,
-      [
-        rehypePrettyCode,
-        {
-          theme: "github-dark",
-        },
-      ],
-    ],
-    remarkPlugins: [remarkMath, remarkEmoji],
+      remarkPlugins: [remarkMath, remarkEmoji],
+    }),
   },
 });

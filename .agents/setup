@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ $(node --version) != v26.* ]]; then
+  time npm install --global --prefix "$HOME/.local" node@26
+  hash -r
+fi
+
 # pnpm 10 honors onlyBuiltDependencies in pnpm-workspace.yaml.
 if [[ $(pnpm --version) != 10.* ]]; then
   time npm install --global --prefix "$HOME/.local" pnpm@10.34.10
